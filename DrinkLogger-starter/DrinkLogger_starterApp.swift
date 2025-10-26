@@ -6,12 +6,19 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct DrinkLogger_starterApp: App {
+    @State private var loggerDataManager = LoggerDataManager()
+    
     var body: some Scene {
+        
         WindowGroup {
-            ContentView()
+            TodaysView()
         }
+        .environment(loggerDataManager)
+        .modelContainer(loggerDataManager.modelContainer)
+        
     }
 }
