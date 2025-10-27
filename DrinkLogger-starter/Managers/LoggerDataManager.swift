@@ -81,7 +81,7 @@ class LoggerDataManager {
             $0.time >= startOfDay && $0.time < endOfDay
         }
         
-        let descriptor = FetchDescriptor<DrinkLog>(predicate: predicate)
+        let descriptor = FetchDescriptor<DrinkLog>(predicate: predicate, sortBy: [SortDescriptor(\.time, order: .forward)])
         let drinkLogs = try modelContainer.mainContext.fetch(descriptor)
         return drinkLogs
     }
@@ -103,5 +103,11 @@ class LoggerDataManager {
         var summaryString = "\(date.formatted(date: .abbreviated, time: .omitted))\n"
         summaryString = summaryString + summary.map { "\($0.key): \($0.value)ml" }.joined(separator: ", ")
         return (summary, summaryString)
+    }
+    
+    func getLatestDrinkLog() throws -> DrinkLog? {
+        let descriptor = FetchDescriptor<DrinkLog>(sortBy: [SortDescriptor(\.time, order: .forward)])
+        
+        return try modelContainer.mainContext.fetch(descriptor).last
     }
 }
